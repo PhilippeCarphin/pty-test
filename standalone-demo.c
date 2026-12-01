@@ -235,11 +235,11 @@ int main(int argc, char **argv)
         if(FD_ISSET(master_fd, &inFds)) {
             numRead = read(master_fd, buf, BUF_SIZE);
             if(numRead < 0){
-                fprintf(stderr, "MASTER: read(STDIN) -> numRead < 0\n");
+                fprintf(stderr, "MASTER: read(STDIN) -> numRead < 0\r\n");
                 exit(0);
             }
             if(write(STDOUT_FILENO, buf, numRead) != numRead){
-                fprintf(stderr, "Partial/failed write (stdout)\n");
+                fprintf(stderr, "Partial/failed write (stdout)\r\n");
             }
         }
     }
